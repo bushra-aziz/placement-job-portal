@@ -1,59 +1,184 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Placement Job Portal
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Job & Application Tracker Portal built with **Laravel 12**, **Vue 3**, **Inertia.js**, **Tailwind CSS** and **MySQL**.
+The starting point is the Laravel Breeze (Vue) starter kit, so authentication screens (register, login, password reset, profile) work out of the box.
 
-## About Laravel
+> All data in this project is **synthetic**. See [Security & data policy](#security--data-policy).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Version matrix
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+These are the versions the project was set up and verified with. Other versions in the "Supported" column should also work.
 
-## Learning Laravel
+| Tool / Package          | Verified version | Supported      |
+| ----------------------- | ---------------- | -------------- |
+| PHP                     | 8.2.30           | 8.2, 8.3, 8.4  |
+| Composer                | 2.11.3           | 2.x            |
+| Laravel Framework       | 12.75.0          | 12.x           |
+| Laravel Breeze (Vue)    | 2.4.2            | 2.x            |
+| Inertia.js (Laravel)    | 2.0.28           | 2.x            |
+| Inertia.js (Vue 3)      | 2.3.29           | 2.x            |
+| Vue                     | 3.5.47           | 3.4+           |
+| Tailwind CSS            | 3.4.19           | 3.x            |
+| Vite                    | 7.3.8            | 7.x            |
+| Node.js                 | 20.19.6          | 20.19+ or 22.12+ |
+| npm                     | 10.8.2           | 10.x           |
+| MySQL                   | 8.4.8            | 8.0+           |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Prerequisites
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Install these before cloning:
 
-## Laravel Sponsors
+- **PHP 8.2+** with the `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `curl`, `zip` and `xml` extensions
+- **Composer 2**
+- **Node.js 20.19+** and npm
+- **MySQL 8**
+- **Git**
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+The easiest way to get all of these:
 
-### Premium Partners
+- **Windows:** [Laravel Herd](https://herd.laravel.com/windows) or [Laragon](https://laragon.org/) (PHP, Composer, MySQL and Node in one installer, already on PATH)
+- **macOS:** [Laravel Herd](https://herd.laravel.com/) (add DBngin or Herd Pro for MySQL)
+- **Linux / Docker:** [Laravel Sail](https://laravel.com/docs/sail)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Check your setup:
 
-## Contributing
+```bash
+php -v
+composer -V
+node -v
+npm -v
+mysql --version
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Setup
 
-## Code of Conduct
+### 1. Clone and install dependencies
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+git clone https://github.com/bushra-aziz/placement-job-portal.git
+cd placement-job-portal
+composer install
+npm install
+```
 
-## Security Vulnerabilities
+### 2. Configure the environment
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cp .env.example .env        # Windows CMD: copy .env.example .env
+php artisan key:generate
+```
+
+Open `.env` and set your **local** MySQL credentials (`DB_USERNAME`, `DB_PASSWORD`). The defaults are:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=placement_job_portal
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 3. Create the database
+
+```bash
+mysql -u root -p -e "CREATE DATABASE placement_job_portal CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+You can also do this in HeidiSQL, phpMyAdmin, TablePlus or the Herd UI.
+
+### 4. Run migrations and seed synthetic data
+
+```bash
+php artisan migrate --seed
+```
+
+### 5. Build the front end and start the app
+
+Production-style build:
+
+```bash
+npm run build
+php artisan serve
+```
+
+Or, for development with hot reload, run each command in its own terminal:
+
+```bash
+php artisan serve
+npm run dev
+```
+
+On macOS/Linux, `composer run dev` starts the server, queue worker, logs and Vite in one terminal.
+
+Open **http://127.0.0.1:8000**. Herd users can use **http://placement-job-portal.test** instead.
+
+### 6. Log in
+
+| Email              | Password   |
+| ------------------ | ---------- |
+| `demo@example.com` | `password` |
+
+This is a local-only demo account created by the seeder. Do not reuse this password anywhere else.
+
+### 7. Run the tests
+
+```bash
+php artisan test
+```
+
+## Project structure
+
+```
+app/Http/Controllers/     Laravel controllers (Breeze auth + profile)
+resources/js/Pages/       Inertia page components (Vue 3 SFCs)
+resources/js/Components/  Reusable Vue components
+resources/js/Layouts/     Authenticated and guest layouts
+routes/web.php            Web routes rendered through Inertia
+database/migrations/      Schema migrations
+database/seeders/         Synthetic seed data only
+.github/                  Pull request template
+```
+
+## Git workflow
+
+| Branch   | Purpose                                                        |
+| -------- | -------------------------------------------------------------- |
+| `main`   | Stable, releasable code. Only updated from `develop`.          |
+| `develop`| Integration branch. All feature PRs target this branch.        |
+| `feat/*`, `fix/*`, `chore/*`, `docs/*` | Short-lived work branches cut from `develop`. |
+
+1. `git checkout develop && git pull`
+2. `git checkout -b feat/w<week>-<short-description>`
+3. Make small, atomic commits using [Conventional Commits](https://www.conventionalcommits.org/), for example:
+   - `feat(jobs): add job listing page`
+   - `fix(auth): redirect after email verification`
+   - `chore(deps): bump vite`
+   - `docs: update setup steps`
+4. Push and open a PR into `develop`. Fill in `.github/PULL_REQUEST_TEMPLATE.md`.
+5. Merge once the checklist is complete and the build passes.
+
+## Security & data policy
+
+- **No secrets in Git.** `.env`, `.env.*` (except `.env.example`), `/vendor`, `/node_modules`, `storage/*.key`, key files and local SQLite databases are git-ignored.
+- **`.env.example` is sanitized.** It contains placeholders only: `APP_KEY` and `DB_PASSWORD` are empty. Every developer generates their own key and uses their own local credentials.
+- **Synthetic data only.** Seeders, factories, test fixtures and screenshots use Faker-generated data and reserved domains (`example.com`, `example.test`). Never use real names, emails, phone numbers, CVs, passwords or other personal data of candidates or employers.
+- **Leaked a secret?** Rotate it immediately. Deleting the commit is not enough, because it stays in Git history.
+
+## Troubleshooting
+
+| Problem | Fix |
+| ------- | --- |
+| `could not find driver` | Enable `extension=pdo_mysql` in your `php.ini` (run `php --ini` to find it). |
+| `SQLSTATE[HY000] [2002] No connection could be made` | MySQL is not running. Start it from Herd/Laragon or your MySQL service. |
+| `SQLSTATE[HY000] [1049] Unknown database` | Create the database (step 3). |
+| `No application encryption key has been specified` | Run `php artisan key:generate`. |
+| `Vite manifest not found` | Run `npm run build`, or keep `npm run dev` running. |
+| `'composer' is not recognized` (Windows) | Use Herd/Laragon, or install Composer and reopen the terminal so PATH is refreshed. |
+| `composer run dev` fails on Windows (`pcntl`) | Run `php artisan serve` and `npm run dev` in separate terminals instead. |
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This is an internship training project. The Laravel framework is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT).
