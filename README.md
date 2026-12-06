@@ -4,6 +4,8 @@ A Job & Application Tracker Portal built with **Laravel 12**, **Vue 3**, **Inert
 The starting point is the Laravel Breeze (Vue) starter kit, so authentication screens (register, login, password reset, profile) work out of the box.
 
 > All data in this project is **synthetic**. See [Security & data policy](#security--data-policy).
+>
+> Design, ERD, RBAC matrix and the 6-week plan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
@@ -140,6 +142,7 @@ routes/web.php            Web routes rendered through Inertia
 database/migrations/      Schema migrations
 database/seeders/         Synthetic seed data only
 .github/                  Pull request template
+docs/ARCHITECTURE.md      Technical design (RFC), ERD and delivery plan
 ```
 
 ## Git workflow
