@@ -22,3 +22,11 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# --- Project hardening (secrets & local artifacts) ---
+.env.*
+!.env.example
+/database/*.sqlite
+*.pem
+*.key
+/storage/*.key
