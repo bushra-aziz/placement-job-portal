@@ -5,9 +5,11 @@ import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
 const showingNavigationDropdown = ref(false);
+const role = computed(() => usePage().props.auth.user.role);
 </script>
 
 <template>
@@ -38,6 +40,13 @@ const showingNavigationDropdown = ref(false);
                                     :active="route().current('dashboard')"
                                 >
                                     Dashboard
+                                </NavLink>
+                                <NavLink
+                                    v-if="role === 'candidate'"
+                                    :href="route('candidate.profile.edit')"
+                                    :active="route().current('candidate.profile.*')"
+                                >
+                                    My Candidate Profile
                                 </NavLink>
                             </div>
                         </div>
@@ -145,6 +154,13 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('dashboard')"
                         >
                             Dashboard
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            v-if="role === 'candidate'"
+                            :href="route('candidate.profile.edit')"
+                            :active="route().current('candidate.profile.*')"
+                        >
+                            My Candidate Profile
                         </ResponsiveNavLink>
                     </div>
 
