@@ -17,7 +17,8 @@ class CandidateProfileService
     public function upsert(User $user, array $data): CandidateProfile
     {
         return DB::transaction(function () use ($user, $data) {
-            $profile = $user->candidateProfile ?? new CandidateProfile;
+            // Query fresh instead of trusting a possibly stale cached relation.
+            $profile = $user->candidateProfile()->first() ?? new CandidateProfile;
             $profile->fill(Arr::except($data, ['skills']));
             $profile->user()->associate($user);
             $profile->save();
@@ -25,6 +26,8 @@ class CandidateProfileService
             $profile->skills()->sync(
                 collect($data['skills'] ?? [])->mapWithKeys(fn (array $s) => [$s['id'] => ['proficiency' => $s['proficiency']]])
             );
+
+            $user->setRelation('candidateProfile', $profile);
 
             return $profile;
         });

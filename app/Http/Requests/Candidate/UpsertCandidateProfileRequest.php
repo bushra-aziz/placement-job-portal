@@ -11,7 +11,7 @@ class UpsertCandidateProfileRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        $profile = $this->user()->candidateProfile;
+        $profile = $this->user()->candidateProfile()->first();
 
         return $profile === null
             ? $this->user()->can('create', CandidateProfile::class)
