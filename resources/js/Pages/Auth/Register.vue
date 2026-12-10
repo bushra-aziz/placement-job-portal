@@ -11,6 +11,7 @@ const form = useForm({
     email: '',
     password: '',
     password_confirmation: '',
+    role: 'candidate',
 });
 
 const submit = () => {
@@ -91,6 +92,21 @@ const submit = () => {
                     :message="form.errors.password_confirmation"
                 />
             </div>
+
+            <fieldset class="mt-4">
+                <legend class="block text-sm font-medium text-gray-700">I am joining as</legend>
+                <div class="mt-2 flex gap-6">
+                    <label class="flex items-center gap-2 text-sm text-gray-700">
+                        <input v-model="form.role" type="radio" value="candidate" class="text-indigo-600" />
+                        Candidate (looking for jobs)
+                    </label>
+                    <label class="flex items-center gap-2 text-sm text-gray-700">
+                        <input v-model="form.role" type="radio" value="employer" class="text-indigo-600" />
+                        Employer (hiring)
+                    </label>
+                </div>
+                <InputError class="mt-2" :message="form.errors.role" />
+            </fieldset>
 
             <div class="mt-4 flex items-center justify-end">
                 <Link
