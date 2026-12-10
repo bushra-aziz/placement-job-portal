@@ -20,6 +20,11 @@ class ApplicationPolicy
             && Opportunity::query()->active()->whereKey($opportunity->id)->exists();
     }
 
+    public function viewAny(User $user): bool
+    {
+        return $user->isCandidate() || $user->isEmployer();
+    }
+
     public function view(User $user, Application $application): bool
     {
         return $this->isApplicant($user, $application) || $this->ownsOpportunity($user, $application);
