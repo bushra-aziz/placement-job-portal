@@ -48,6 +48,20 @@ const role = computed(() => usePage().props.auth.user.role);
                                 >
                                     My Candidate Profile
                                 </NavLink>
+                                <template v-if="role === 'employer'">
+                                    <NavLink
+                                        :href="route('employer.opportunities.index')"
+                                        :active="route().current('employer.opportunities.*')"
+                                    >
+                                        Opportunities
+                                    </NavLink>
+                                    <NavLink
+                                        :href="route('employer.company.create')"
+                                        :active="route().current('employer.company.*')"
+                                    >
+                                        Company
+                                    </NavLink>
+                                </template>
                             </div>
                         </div>
 
@@ -162,6 +176,20 @@ const role = computed(() => usePage().props.auth.user.role);
                         >
                             My Candidate Profile
                         </ResponsiveNavLink>
+                        <template v-if="role === 'employer'">
+                            <ResponsiveNavLink
+                                :href="route('employer.opportunities.index')"
+                                :active="route().current('employer.opportunities.*')"
+                            >
+                                Opportunities
+                            </ResponsiveNavLink>
+                            <ResponsiveNavLink
+                                :href="route('employer.company.create')"
+                                :active="route().current('employer.company.*')"
+                            >
+                                Company
+                            </ResponsiveNavLink>
+                        </template>
                     </div>
 
                     <!-- Responsive Settings Options -->
