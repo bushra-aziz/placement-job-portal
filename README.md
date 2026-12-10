@@ -6,6 +6,7 @@ The starting point is the Laravel Breeze (Vue) starter kit, so authentication sc
 > All data in this project is **synthetic**. See [Security & data policy](#security--data-policy).
 >
 > Design, ERD, RBAC matrix and the 6-week plan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+> REST API v1 contract: [docs/API.md](docs/API.md) · Postman collection: [docs/postman/](docs/postman/).
 
 ---
 
@@ -123,6 +124,7 @@ Open **http://127.0.0.1:8000**. Herd users can use **http://placement-job-portal
 | --------- | ---------------------- | ---------- | ----------- |
 | Candidate | `demo@example.com`     | `password` | **My Candidate Profile**: headline, education, skills with proficiency |
 | Employer  | `employer@example.com` | `password` | **Company** and **Opportunities**: create, edit, publish, archive |
+| Employer 2 | `employer2@example.com` | `password` | Second company, used to show cross-tenant 403s in the API |
 | Admin     | `admin@example.com`    | `password` | Passes every policy check (admin console arrives in Week 5) |
 
 These are local-only demo accounts created by the seeder. Do not reuse this password anywhere else.
