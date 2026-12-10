@@ -5,9 +5,11 @@ import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
 const showingNavigationDropdown = ref(false);
+const role = computed(() => usePage().props.auth.user.role);
 </script>
 
 <template>
@@ -39,6 +41,27 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Dashboard
                                 </NavLink>
+                                <NavLink
+                                    v-if="role === 'candidate'"
+                                    :href="route('candidate.profile.edit')"
+                                    :active="route().current('candidate.profile.*')"
+                                >
+                                    My Candidate Profile
+                                </NavLink>
+                                <template v-if="role === 'employer'">
+                                    <NavLink
+                                        :href="route('employer.opportunities.index')"
+                                        :active="route().current('employer.opportunities.*')"
+                                    >
+                                        Opportunities
+                                    </NavLink>
+                                    <NavLink
+                                        :href="route('employer.company.create')"
+                                        :active="route().current('employer.company.*')"
+                                    >
+                                        Company
+                                    </NavLink>
+                                </template>
                             </div>
                         </div>
 
@@ -146,6 +169,27 @@ const showingNavigationDropdown = ref(false);
                         >
                             Dashboard
                         </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            v-if="role === 'candidate'"
+                            :href="route('candidate.profile.edit')"
+                            :active="route().current('candidate.profile.*')"
+                        >
+                            My Candidate Profile
+                        </ResponsiveNavLink>
+                        <template v-if="role === 'employer'">
+                            <ResponsiveNavLink
+                                :href="route('employer.opportunities.index')"
+                                :active="route().current('employer.opportunities.*')"
+                            >
+                                Opportunities
+                            </ResponsiveNavLink>
+                            <ResponsiveNavLink
+                                :href="route('employer.company.create')"
+                                :active="route().current('employer.company.*')"
+                            >
+                                Company
+                            </ResponsiveNavLink>
+                        </template>
                     </div>
 
                     <!-- Responsive Settings Options -->

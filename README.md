@@ -119,11 +119,14 @@ Open **http://127.0.0.1:8000**. Herd users can use **http://placement-job-portal
 
 ### 6. Log in
 
-| Email              | Password   |
-| ------------------ | ---------- |
-| `demo@example.com` | `password` |
+| Role      | Email                  | Password   | What to try |
+| --------- | ---------------------- | ---------- | ----------- |
+| Candidate | `demo@example.com`     | `password` | **My Candidate Profile**: headline, education, skills with proficiency |
+| Employer  | `employer@example.com` | `password` | **Company** and **Opportunities**: create, edit, publish, archive |
+| Admin     | `admin@example.com`    | `password` | Passes every policy check (admin console arrives in Week 5) |
 
-This is a local-only demo account created by the seeder. Do not reuse this password anywhere else.
+These are local-only demo accounts created by the seeder. Do not reuse this password anywhere else.
+New users can also register and pick **Candidate** or **Employer**. Admin can never be chosen at registration.
 
 ### 7. Run the tests
 
@@ -134,7 +137,12 @@ php artisan test
 ## Project structure
 
 ```
-app/Http/Controllers/     Laravel controllers (Breeze auth + profile)
+app/Enums/                Roles and status enums (incl. application state machine)
+app/Http/Controllers/     Thin controllers: Auth, Candidate/, Employer/
+app/Http/Requests/        FormRequests: all input validation lives here
+app/Policies/             Ownership & role rules (Opportunity, Application, Company, CandidateProfile)
+app/Services/             Business logic (CandidateProfile, Company, Opportunity services)
+app/Models/               Eloquent models with explicit $fillable, casts and scopes
 resources/js/Pages/       Inertia page components (Vue 3 SFCs)
 resources/js/Components/  Reusable Vue components
 resources/js/Layouts/     Authenticated and guest layouts
