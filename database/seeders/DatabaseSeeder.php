@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
  * Never seed real names, emails, phone numbers, CVs or passwords.
  *
  * Local demo logins (password for all: "password"):
- *   admin@example.com, employer@example.com, demo@example.com
+ *   admin@example.com, employer@example.com, employer2@example.com, demo@example.com
  */
 class DatabaseSeeder extends Seeder
 {
@@ -40,10 +40,13 @@ class DatabaseSeeder extends Seeder
         User::factory()->admin()->create(['name' => 'Demo Admin', 'email' => 'admin@example.com']);
         $demoEmployer = User::factory()->employer()->create(['name' => 'Demo Employer', 'email' => 'employer@example.com']);
         $demoCandidate = User::factory()->candidate()->create(['name' => 'Demo Candidate', 'email' => 'demo@example.com']);
+        // Second fixed employer, used to demonstrate cross-tenant 403s (Postman collection, docs/API.md).
+        $secondEmployer = User::factory()->employer()->create(['name' => 'Second Employer', 'email' => 'employer2@example.com']);
 
         // Companies: the demo employer's verified company, 3 more verified, 1 pending verification.
         $companies = collect([Company::factory()->for($demoEmployer, 'owner')->create(['name' => 'Demo Tech Labs', 'slug' => 'demo-tech-labs'])])
-            ->merge(Company::factory()->count(3)->create())
+            ->push(Company::factory()->for($secondEmployer, 'owner')->create(['name' => 'Second Synthetic Co', 'slug' => 'second-synthetic-co']))
+            ->merge(Company::factory()->count(2)->create())
             ->push(Company::factory()->unverified()->create());
 
         // Opportunities with mixed statuses, each tagged with 3–6 skills.

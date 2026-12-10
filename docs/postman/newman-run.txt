@@ -1,0 +1,144 @@
+# Newman run of docs/postman/ocms-v1.postman_collection.json
+# Date: 2026-12-10T13:03Z | Server: php artisan serve | DB: MySQL 8.4.8 after migrate:fresh --seed
+
+newman
+
+Placement Job Portal API v1
+
+□ 1. Auth
+└ Login - wrong password (401)
+  POST http://127.0.0.1:8000/api/v1/auth/login [401 Unauthorized, 313B, 2.4s]
+  √  401 Invalid credentials
+
+└ Login - validation error (422)
+  POST http://127.0.0.1:8000/api/v1/auth/login [422 Unprocessable Content, 538B, 513ms]
+  √  422 with field errors
+
+└ Login as employer (200)
+  POST http://127.0.0.1:8000/api/v1/auth/login [200 OK, 569B, 1016ms]
+  √  200 OK with Bearer token
+
+└ Me (200)
+  GET http://127.0.0.1:8000/api/v1/auth/me [200 OK, 382B, 548ms]
+  √  200 returns employer without secrets
+
+□ 2. Opportunities (employer)
+└ Create opportunity (201)
+  POST http://127.0.0.1:8000/api/v1/opportunities [201 Created, 963B, 654ms]
+  √  201 Created and shaped by OpportunityResource
+
+└ Create opportunity - invalid (422)
+  POST http://127.0.0.1:8000/api/v1/opportunities [422 Unprocessable Content, 523B, 856ms]
+  √  422 error contract
+
+└ Update opportunity (200)
+  PUT http://127.0.0.1:8000/api/v1/opportunities/41 [200 OK, 927B, 573ms]
+  √  200 OK with updated title
+
+└ Create without token (401)
+  POST http://127.0.0.1:8000/api/v1/opportunities [401 Unauthorized, 288B, 358ms]
+  √  401 Unauthenticated
+
+□ 3. Public catalogue
+└ List opportunities (200, paginated)
+  GET http://127.0.0.1:8000/api/v1/opportunities?per_page=5&work_mode=remote [200 OK, 7.21kB, 503ms]
+  √  200 with data, links and meta
+
+└ Show opportunity (200)
+  GET http://127.0.0.1:8000/api/v1/opportunities/41 [200 OK, 877B, 419ms]
+  √  200 with company and skills
+
+└ Show missing opportunity (404)
+  GET http://127.0.0.1:8000/api/v1/opportunities/999999 [404 Not Found, 261B, 397ms]
+  √  404 without leaking model names
+
+└ Invalid filter (422)
+  GET http://127.0.0.1:8000/api/v1/opportunities?type=freelance [422 Unprocessable Content, 335B, 390ms]
+  √  422 for unknown type
+
+□ 4. Candidate & applications
+└ Login as candidate (200)
+  POST http://127.0.0.1:8000/api/v1/auth/login [200 OK, 597B, 944ms]
+  √  200 OK with Bearer token
+
+└ Get my profile (200)
+  GET http://127.0.0.1:8000/api/v1/candidate/profile [200 OK, 917B, 698ms]
+  √  200 profile without private paths
+
+└ Update my profile (200)
+  PUT http://127.0.0.1:8000/api/v1/candidate/profile [200 OK, 715B, 566ms]
+  √  200 profile updated
+
+└ Update my profile - invalid (422)
+  PUT http://127.0.0.1:8000/api/v1/candidate/profile [422 Unprocessable Content, 538B, 505ms]
+  √  422 with field errors
+
+└ Candidate creates opportunity (403)
+  POST http://127.0.0.1:8000/api/v1/opportunities [403 Forbidden, 14.46kB, 476ms]
+  √  403 for wrong persona
+
+└ Apply to opportunity (201)
+  POST http://127.0.0.1:8000/api/v1/opportunities/41/apply [201 Created, 1.44kB, 584ms]
+  √  201 application submitted
+
+└ Apply again (409 duplicate)
+  POST http://127.0.0.1:8000/api/v1/opportunities/41/apply [409 Conflict, 335B, 498ms]
+  √  409 duplicate application
+
+└ My applications (200)
+  GET http://127.0.0.1:8000/api/v1/applications?per_page=10 [200 OK, 10.28kB, 512ms]
+  √  200 only my applications, no internal notes
+
+□ 5. Cross-tenant authorization
+└ Login as second employer (200)
+  POST http://127.0.0.1:8000/api/v1/auth/login [200 OK, 572B, 989ms]
+  √  200 OK with Bearer token
+
+└ Update another employer's opportunity (403)
+  PUT http://127.0.0.1:8000/api/v1/opportunities/41 [403 Forbidden, 320B, 573ms]
+  √  403 for non-owner
+
+└ Delete another employer's opportunity (403)
+  DELETE http://127.0.0.1:8000/api/v1/opportunities/41 [403 Forbidden, 320B, 484ms]
+  √  403 for non-owner
+
+└ Received applications exclude other companies (200)
+  GET http://127.0.0.1:8000/api/v1/applications [200 OK, 37.96kB, 538ms]
+  √  200 and none for the first employer's opportunity
+
+□ 6. Cleanup
+└ Use employer token
+  GET http://127.0.0.1:8000/api/v1/auth/me [200 OK, 382B, 505ms]
+  √  200 back as first employer
+
+└ Delete own opportunity (204)
+  DELETE http://127.0.0.1:8000/api/v1/opportunities/41 [204 No Content, 247B, 474ms]
+  √  204 No Content
+
+└ Logout (204)
+  POST http://127.0.0.1:8000/api/v1/auth/logout [204 No Content, 247B, 479ms]
+  √  204 token revoked
+
+└ Me with revoked token (401)
+  GET http://127.0.0.1:8000/api/v1/auth/me [401 Unauthorized, 288B, 375ms]
+  √  401 after logout
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 28 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 28 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  2 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 28 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 20.3s                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 75.43kB (approx)                             │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 638ms [min: 358ms, max: 2.4s, s.d.: 391ms] │
+└───────────────────────────────────────────────────────────────────┘
